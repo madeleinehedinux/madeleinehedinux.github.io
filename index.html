@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Madeleine Hedin – Product Designer</title>
   <meta name="description" content="Madeleine Hedin – Product designer and licensed teacher. Designing usable and accessible digital products.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -16,7 +17,10 @@
 
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Madeleine Hedin – home"><img src="assets/logo.svg" alt="" width="35" height="35"></a>
-    <nav aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
       <a href="#work">Selected work</a>
       <a href="#snippets">Snippets</a>
@@ -55,7 +59,7 @@
             <ul class="tags"><li>Brand Identity</li><li>Logo Design</li><li>Colour Palette</li><li>Typography</li></ul>
             <a class="btn" href="case/future-legacy-management.html">Explore Brand Case</a>
           </div>
-          <div class="case-image"><img src="assets/flm-hero.png" alt="Future Legacy Management logo on dark green" loading="lazy" style="border-radius:10px;max-width:360px"></div>
+          <div class="case-image"><img src="assets/flm-hero.png" alt="Future Legacy Management logo on dark green" loading="lazy" style="border-radius:10px;max-width:440px"></div>
         </article>
 
         <article class="case-card card">
@@ -232,5 +236,6 @@
       }
     }
   </script>
+  <script src="assets/menu.js" defer></script>
 </body>
 </html>

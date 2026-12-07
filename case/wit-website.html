@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="only light">
   <title>Women In Tech Sweden Website – Madeleine Hedin</title>
   <meta name="description" content="Case study: redesigning the Women In Tech Sweden website with clear CTAs, a prioritised information architecture and accessibility.">
   <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
@@ -16,7 +17,10 @@
 
   <header class="site-header">
     <a class="logo" href="../index.html" aria-label="Madeleine Hedin – home"><img src="../assets/logo.svg" alt="" width="35" height="35"></a>
-    <nav aria-label="Main">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav id="site-nav" aria-label="Main">
       <a href="../index.html">Home</a>
       <a href="../index.html#work">Selected work</a>
       <a href="../index.html#snippets">Snippets</a>
@@ -141,5 +145,6 @@
     </div>
   </footer>
   <script src="../assets/lightbox.js" defer></script>
+  <script src="../assets/menu.js" defer></script>
 </body>
 </html>

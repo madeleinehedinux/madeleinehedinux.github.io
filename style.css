@@ -34,7 +34,7 @@
   --font-script: "Pinyon Script", "Snell Roundhand", cursive;
   --wide: 1180px;
   --narrow: 1080px;
-  color-scheme: light;
+  color-scheme: only light;   /* light only: browsers may not darken the site automatically */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -104,15 +104,54 @@ strong { font-weight: 600; }
 /* narrower screens: the links scroll sideways inside the bar, LinkedIn included */
 .site-header { gap: 8px; }
 .site-header .logo { flex: none; }
-.site-header nav { overflow-x: auto; scrollbar-width: none; }
-.site-header nav::-webkit-scrollbar { display: none; }
-@media (max-width: 900px) { .site-header nav a { padding: 0 11px; font-size: 14px; } }
-/* phones: links scroll sideways, a soft fade shows there is more */
-@media (max-width: 720px) {
+
+/* Hamburger button: hidden on desktop */
+.menu-toggle {
+  display: none;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
+  place-items: center; cursor: pointer;
+  background: var(--pink); color: var(--text);
+  transition: background .2s ease;
+}
+.menu-toggle:hover { background: var(--turq); }
+.menu-bars { position: relative; display: block; width: 20px; height: 14px; }
+.menu-bars span {
+  position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform .25s ease, opacity .2s ease, top .25s ease;
+}
+.menu-bars span:nth-child(1) { top: 0; }
+.menu-bars span:nth-child(2) { top: 6px; }
+.menu-bars span:nth-child(3) { top: 12px; }
+.site-header.is-open .menu-bars span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+.site-header.is-open .menu-bars span:nth-child(2) { opacity: 0; }
+.site-header.is-open .menu-bars span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
+
+/* Tablet and mobile: the links live in a panel under the bar */
+@media (max-width: 900px) {
+  .menu-toggle { display: grid; }
+  /* a quarter of the width, at least 250px, sliding in from the right edge */
   .site-header nav {
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-            mask-image: linear-gradient(90deg, #000 85%, transparent);
+    display: flex;
+    position: absolute; top: calc(100% + 10px); right: 0; left: auto;
+    width: max(25%, 250px);
+    flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 1px 3px rgba(28, 27, 33, 0.08), 0 24px 48px -20px rgba(28, 27, 33, 0.35);
+    visibility: hidden; opacity: 0;
+    transform: translateX(calc(100% + 24px));
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s ease, visibility 0s linear .35s;
   }
+  .site-header.is-open nav {
+    visibility: visible; opacity: 1; transform: none;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .25s ease, visibility 0s;
+  }
+  .site-header nav a {
+    min-height: 48px; padding: 0 16px; font-size: 16px;
+    border-radius: 16px; justify-content: flex-start;
+  }
+  .site-header nav a:last-child { margin: 8px 0 0; justify-content: center; }
 }
 
 /* ---------- Layout helpers ---------- */
@@ -293,25 +332,28 @@ strong { font-weight: 600; }
 .home-main { display: flex; flex-direction: column; gap: clamp(96px, 12vw, 160px); margin-top: 24px; padding-bottom: clamp(96px, 12vw, 160px); }
 .hero + .home-main { margin-top: clamp(72px, 9vw, 128px); }
 
-.case-list { display: flex; flex-direction: column; gap: 28px; }
+.case-list { display: flex; flex-direction: column; gap: clamp(28px, 3.5vw, 44px); }
 .case-card.card {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  /* text 35%, image 65%: the work gets the room */
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  min-height: clamp(420px, 38vw, 520px);
   gap: 0; padding: 0; overflow: hidden;
 }
 .case-card:nth-child(even) .case-image { background: var(--turq-tint); }
 .case-card:nth-child(even) .case-text { order: 2; }
+.case-card:nth-child(even) { grid-template-columns: minmax(0, 65fr) minmax(0, 35fr); }
 .case-card .case-text {
   display: flex; flex-direction: column; gap: 24px; justify-content: center;
-  padding: clamp(24px, 4vw, 52px);
+  padding: clamp(24px, 3.4vw, 44px);
 }
 .case-card .case-text > div { display: flex; flex-direction: column; gap: 14px; }
 .case-card .company { font-size: 14px; font-weight: 600; color: var(--muted); margin: 0; }
 .case-card h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(24px, 2.6vw, 32px);
-  line-height: 1.15; letter-spacing: -0.01em;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.12; letter-spacing: -0.01em;
   margin: 0 0 6px;
   text-wrap: balance;
 }
@@ -320,10 +362,10 @@ strong { font-weight: 600; }
 .case-card .case-image {
   display: flex; align-items: center; justify-content: center;
   background: var(--blush);
-  padding: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 4vw, 60px);
   min-height: 100%;
 }
-.case-card .case-image img { width: 100%; max-width: 560px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.case-card .case-image img { width: 100%; max-width: 680px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .case-card .btn { align-self: flex-start; }
 
 .snippets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -651,6 +693,7 @@ body.case-page { background: var(--bg); }
   .case-card.card, .split.card, .about.card { grid-template-columns: minmax(0, 1fr); }
   .case-card:nth-child(even) .case-text { order: 0; }
   .case-card .case-image { order: -1; }
+  .case-card.card, .case-card:nth-child(even) { min-height: 0; grid-template-columns: minmax(0, 1fr); }
   .split > .media { order: -1; }
   .case-main > .split:first-of-type > .media { min-height: 0; }
   .snippets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -753,3 +796,8 @@ a:not(.btn):not(.logo):not(.footer-link) { transition: color .2s ease; }
   font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px;
 }
 .hero { display: flex; }
+
+/* just above the hamburger breakpoint: tighter links so they fit on one row */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .site-header nav a { padding: 0 11px; font-size: 14px; }
+}
