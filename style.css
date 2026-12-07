@@ -194,7 +194,7 @@ strong { font-weight: 600; }
   transition: background .2s ease, transform .2s ease;
 }
 .btn:hover, .btn.btn-secondary:hover, .btn.btn-block:hover { background: var(--turq); color: var(--text); transform: translateY(-1px); }
-.btn.btn-block { width: 100%; }
+.btn.btn-block { width: auto; }
 .btn .icon { width: 20px; height: 20px; filter: brightness(0); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -379,7 +379,7 @@ strong { font-weight: 600; }
   margin: 20px 8px 10px;
 }
 .snippet .tags { padding: 0 8px; }
-.snippet .btn { margin: 0 8px; width: calc(100% - 16px); }
+.snippet .btn { margin: 0 8px; width: auto; align-self: flex-start; }
 
 .about.card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); padding: 0; overflow: hidden; border: 0; box-shadow: none; background: transparent; }
 .about .about-photo { border-radius: var(--radius); overflow: hidden; align-self: start; }
@@ -720,9 +720,8 @@ body.case-page { background: var(--bg); }
   .testimonial:nth-child(odd) { transform: rotate(-0.8deg); }
   .testimonial:nth-child(even) { transform: rotate(0.8deg); }
   .section-title { margin-bottom: 28px; }
-  .btn { width: 100%; }
-  .case-card .btn { align-self: stretch; }
-  .case-nav { flex-direction: column; }
+  /* buttons keep their own width on small screens too; the whole card is the tap target */
+  .case-nav { flex-direction: column; align-items: flex-start; }
   .img-row.duo img { width: 100%; }
   .snippet-card .cols, .before-after { grid-template-columns: minmax(0, 1fr); }
   .panel > .content { font-size: 17px; }
