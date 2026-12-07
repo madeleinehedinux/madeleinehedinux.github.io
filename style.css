@@ -8,7 +8,7 @@
    LAYOUT  Same structure as before. Wider measure, more air, no drop shadows, hairlines and plates instead of boxes. */
 
 :root {
-  --bg: #fbf4f7;
+  --bg: #ffffff;
   --paper: #ffffff;
   --pink: #ef8ad0;          /* primary */
   --turq: #88efe7;          /* secondary */
@@ -90,16 +90,31 @@ strong { font-weight: 600; }
 .site-header .logo:hover { background: var(--turq); }
 .site-header .logo img { width: 30px; height: 30px; transition: transform .4s ease; }
 .site-header .logo:hover img { transform: rotate(-12deg); }
-.site-header nav { display: flex; align-items: center; gap: 6px; }
+.site-header nav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+/* LinkedIn stays a separate button at the end */
+.site-header nav a:last-child { margin-left: 8px; }
 .site-header nav a {
   display: inline-flex; align-items: center; min-height: 44px;
-  padding: 0 20px; border-radius: 999px;
+  padding: 0 16px; border-radius: 999px; white-space: nowrap;
   text-decoration: none; font-size: 15px; font-weight: 600;
   transition: background .2s ease;
 }
 .site-header nav a:hover { background: var(--turq-tint); }
 .site-header nav a:last-child { background: var(--pink); }
 .site-header nav a:last-child:hover { background: var(--turq); }
+/* narrower screens: the links scroll sideways inside the bar, LinkedIn included */
+.site-header { gap: 8px; }
+.site-header .logo { flex: none; }
+.site-header nav { overflow-x: auto; scrollbar-width: none; }
+.site-header nav::-webkit-scrollbar { display: none; }
+@media (max-width: 900px) { .site-header nav a { padding: 0 11px; font-size: 14px; } }
+/* phones: links scroll sideways, a soft fade shows there is more */
+@media (max-width: 720px) {
+  .site-header nav {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
 
 /* ---------- Layout helpers ---------- */
 .container { width: min(var(--narrow), 100% - 40px); margin-inline: auto; }
@@ -110,6 +125,8 @@ strong { font-weight: 600; }
   border: 0;
   border-radius: var(--radius);
   padding: clamp(20px, 3vw, 40px);
+  /* on a white page the cards are lifted by a soft shadow instead of a line */
+  box-shadow: 0 1px 3px rgba(42, 10, 36, 0.06), 0 16px 40px -20px rgba(42, 10, 36, 0.22);
 }
 
 .section-title {
@@ -188,6 +205,7 @@ strong { font-weight: 600; }
 }
 
 .intro.card {
+  box-shadow: none;
   position: relative;
   /* same column as the cases below: page width minus 40px, at most --narrow */
   width: min(var(--narrow), calc(100% + 2 * max(2vw, 12px) - 40px));
@@ -263,6 +281,18 @@ strong { font-weight: 600; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Home: sections ---------- */
+/* Whole card is clickable: the card's own button stretches its hit area over the card */
+.case-card.card, .snippet.card { position: relative; cursor: pointer; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
+.case-card .btn::after, .snippet .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+.case-card .btn, .snippet .btn { position: static; }
+.case-card.card:hover, .snippet.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 3px rgba(42, 10, 36, 0.06), 0 26px 50px -22px rgba(42, 10, 36, 0.32);
+}
+.case-card.card:hover .btn, .snippet.card:hover .btn { background: var(--turq); }
+.case-card.card:focus-within, .snippet.card:focus-within { outline: 3px solid var(--primary); outline-offset: 4px; }
+.case-card .btn:focus-visible, .snippet .btn:focus-visible { outline: none; }
+
 .home-main { display: flex; flex-direction: column; gap: clamp(96px, 12vw, 160px); margin-top: 24px; padding-bottom: clamp(96px, 12vw, 160px); }
 .hero + .home-main { margin-top: clamp(72px, 9vw, 128px); }
 
@@ -312,7 +342,7 @@ strong { font-weight: 600; }
 .snippet .tags { padding: 0 8px; }
 .snippet .btn { margin: 0 8px; width: calc(100% - 16px); }
 
-.about.card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); padding: 0; overflow: hidden; border: 0; background: transparent; }
+.about.card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px); padding: 0; overflow: hidden; border: 0; box-shadow: none; background: transparent; }
 .about .about-photo { border-radius: var(--radius); overflow: hidden; align-self: start; }
 .about .about-photo img { width: 100%; height: auto; aspect-ratio: 9 / 14; object-fit: cover; object-position: 50% 30%; }
 .about .about-text { align-self: center; color: var(--muted); }
@@ -455,11 +485,11 @@ strong { font-weight: 600; }
   margin: 0; max-width: 13ch; text-wrap: balance;
 }
 .connect .btn { min-height: 60px; padding: 16px 36px; font-size: 17px; box-shadow: 0 14px 28px -14px rgba(42, 10, 36, 0.5); }
-/* pause / play for the moving ribbon, sitting on its left end */
+/* pause / play for the moving ribbon, in the top left corner */
 .connect.is-paused::before { animation-play-state: paused; }
 .ribbon-toggle {
   position: absolute; z-index: 2;
-  left: clamp(14px, 2vw, 28px); top: calc(clamp(36px, 4.5vw, 56px) + 2px);
+  left: 16px; top: 16px;
   width: 48px; height: 48px; border-radius: 50%;
   display: grid; place-items: center;
   border: 0; padding: 0; cursor: pointer;
@@ -510,6 +540,7 @@ strong { font-weight: 600; }
   transition: background .2s ease;
 }
 .site-footer .footer-link:hover { background: var(--turq); }
+.site-footer .copyright { margin: 8px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 .site-footer .footer-link img { width: 20px; height: 20px; filter: brightness(0); }
 
 /* ---------- Case pages ---------- */
@@ -553,7 +584,7 @@ body.case-page { background: var(--bg); }
 .split > .text > div > p, .split > .text > .muted { font-size: 16px; }
 .split > .media { background: var(--blush); display: flex; align-items: center; justify-content: center; padding: clamp(20px, 3.5vw, 48px); }
 .split > .media img { width: 100%; border-radius: var(--radius-s); }
-.case-main > .split:first-of-type { border: 0; background: transparent; gap: clamp(24px, 4vw, 56px); }
+.case-main > .split:first-of-type { border: 0; box-shadow: none; background: transparent; gap: clamp(24px, 4vw, 56px); }
 .case-main > .split:first-of-type > .text { padding: 0; }
 .case-main > .split:first-of-type > .media { border-radius: 28px; min-height: 420px; }
 
