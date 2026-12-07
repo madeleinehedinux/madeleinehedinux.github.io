@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Women In Tech Sweden Event App – Madeleine Hedin</title>
+  <meta name="description" content="Case study: designing Women In Tech Sweden's first own event app, from wireframes to release.">
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pinyon+Script&family=Roboto:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="../index.html" aria-label="Madeleine Hedin – home"><img src="../assets/logo.svg" alt="" width="35" height="35"></a>
+    <nav aria-label="Main">
+      <a href="../index.html">Home</a>
+      <a href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="main" class="case-main case-body container-wide">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Hem</a></li>
+        <li aria-current="page">Women In Tech Sweden Event App</li>
+      </ol>
+    </nav>
+
+    <section class="card split">
+      <div class="text">
+        <h1>Women In Tech Sweden Event App</h1>
+        <div>
+          <h3>Project</h3>
+          <p>Women In Tech Sweden (WIT) is one of Sweden's largest communities for women in tech. Ahead of their annual event, the organization took the step of launching their own event app for the first time, previously relying on external partnerships. The app would give attendees a single place to access their tickets, browse the schedule, and book focus sessions throughout the day.</p>
+        </div>
+        <div>
+          <h3>Role</h3>
+          <p>I joined the project after the initial research phase had been completed. My role was to lead the design process from wireframe to release, including structuring and conducting usability tests continuously throughout the project and communicating designs and design feedback with our partner, Trippus.</p>
+        </div>
+      </div>
+      <div class="media"><img src="../assets/case-wit.png" alt="The Women In Tech Sweden event app on a phone"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Problem</h2>
+      <div class="content muted">
+        <p>Attending a large tech event means navigating a packed day - multiple stages, sessions to choose between, and limited time. Before the app, attendees had no single place to get a clear overview of the program, manage their participation, or access their tickets. The goal was to make that experience simpler and more accessible: a tool that helped attendees plan their day, keep track of sessions, and for the first time book their event ticket directly in one place.</p>
+      </div>
+    </section>
+
+    <section class="card split">
+      <div class="text">
+        <h3>Research and analysis</h3>
+        <div class="muted">
+          <p>I picked up where the research left off, working from a defined feature list as my starting point. Rather than restarting the process, I focused on understanding prioritisation - what did attendees actually need immediate access to, and what could be secondary?</p>
+          <p>I dove into Trippus demo app and looked at our option, different designs for different customers to get inspiration. It was crucial that our app looked and felt like Women in Tech, so as I was new to the team, I also dove into the Women In Tech branding guidelines, to ensure we built the app on brand.</p>
+        </div>
+      </div>
+      <div class="media"><img src="../assets/wit-research.png" alt="Research notes and feature prioritisation" loading="lazy"></div>
+    </section>
+
+    <section class="panel">
+      <h2>User needs</h2>
+      <div class="content">
+        <ul>
+          <li>One <strong>single place</strong> to see the full day's program, without switching between multiple sources or channels</li>
+          <li>The ability to <strong>browse</strong> and <strong>book focus sessions</strong> directly</li>
+          <li><strong>Easy access to tickets</strong> in the <strong>same place</strong> as the rest of the event experience</li>
+          <li>A fast way to <strong>compare</strong> parallell sessions and <strong>choose</strong> between them</li>
+          <li>Reduced <strong>cognitive load on-site</strong> so users can focus on <strong>engaging</strong> with the content and <strong>network</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card split">
+      <div class="text">
+        <h3>Design and iteration</h3>
+        <div class="muted">
+          <p>I involved users for usability testing early, starting at the first wireframe stage, and continued testing regularly through to release. This allowed us to catch friction before it was built into higher fidelity designs, avoiding costly changes late in the process.</p>
+          <p>One concrete example of how testing shaped design decisions involves the use of color for interactive elements. Brand guidelines specified yellow for clickable elements, but early in testing it became clear that applying yellow across all interactive components flattened the hierarchy. Nothing stood out as a primary action.</p>
+          <p>The design decision was to reserve yellow exclusively for CTA buttons, and let secondary elements such as dropdowns and accordions use the brand's pink instead. This kept the design within brand guidelines while creating a clearer visual priority for the user, a call that would not have been made without testing, given the time constraints of the project.</p>
+          <p>I used Lovable to get inspiration of ideas I had, Claude to bounce design ideas and accessibility requirements, and Canva AI-tools to create graphic material to the app.</p>
+        </div>
+      </div>
+      <div class="media"><img src="../assets/wit-design.png" alt="Wireframes and design iterations of the app" loading="lazy"></div>
+    </section>
+
+    <section class="figure-block">
+      <p>This is the landing page, one with the Entry ticket available and one without. We had the Entry ticket appear on the day of the conference, and removed it around 10, when most of the attendees had arrived to the conference. The attendees could still find their entry ticket when they clicked the “Ticket” button.</p>
+      <div class="img-row duo">
+        <img src="../assets/wit-landing-1.png" alt="Landing page with the entry ticket" loading="lazy">
+        <img src="../assets/wit-landing-2.png" alt="Landing page without the entry ticket" loading="lazy">
+      </div>
+    </section>
+
+    <section class="figure-block">
+      <p>This is the hifi wireframes of the Ticket flow and different states. We had Entry ticket, Focus Sessions Tickets and in the end of the day, Women In Tech surprised their attendees with a drink ticket.</p>
+      <img src="../assets/wit-tickets.png" alt="High-fidelity wireframes of the ticket flow and its states" loading="lazy" style="border-radius:5px">
+    </section>
+
+    <section class="figure-block">
+      <p>This is the program, where the attendees could see the entire program and book/manage their Focus Session right in the schedule.</p>
+      <div class="img-row phones">
+        <img src="../assets/wit-program-1.png" alt="Program screen" loading="lazy">
+        <img src="../assets/wit-program-2.png" alt="Program screen with sessions expanded" loading="lazy">
+        <img src="../assets/wit-program-3.png" alt="Focus session booking in the program" loading="lazy">
+        <img src="../assets/wit-program-4.png" alt="Full day program" loading="lazy">
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Impact</h2>
+      <div class="content muted">
+        <p>In a post-event survey of 355 attendees, <strong style="font-weight:800">73% rated the app 7 or higher</strong> (0–10 scale) for improving their overall conference experience, with a <strong style="font-weight:800">median score of 8</strong>, and <strong style="font-weight:800">57% rated it 8 or higher.</strong></p>
+        <p>As this was WIT's very first own event app, there is no historical benchmark to compare against, but the results establish a solid baseline for future editions.</p>
+        <p>The three features that proved most valuable to attendees were:</p>
+        <ul class="tight" style="font-weight:800">
+          <li>Access to tickets directly in the app</li>
+          <li>The program and schedule for the day</li>
+          <li>Booking of focus sessions</li>
+        </ul>
+      </div>
+    </section>
+
+    <img src="../assets/wit-survey.png" alt="Survey results: distribution of ratings from 355 attendees" loading="lazy">
+
+    <p class="quote">“The web app really made a difference.. super smooth to navigate the sessions and keep track of everything without missing anything.”</p>
+
+    <section class="panel">
+      <h2>Takeaways and future opportunities</h2>
+      <div class="content muted">
+        <p>The clearest signal from the survey was a demand for <strong>stronger networking features</strong>. Attendees wanted to be able to scan a QR code to connect with each other on <strong>LinkedIn</strong>, a natural next step in the app's development and a feature that will inform the design brief going forward.</p>
+        <p>The project reinforced the <strong>value of testing</strong> early and often, even when the design scope is defined by others. Joining after the research phase means quickly building an understanding of the intentions behind existing decisions - and compensating with <strong>frequent iteration</strong> rather than assumptions.</p>
+      </div>
+    </section>
+
+    <nav class="case-nav" aria-label="More cases">
+      <a class="btn btn-secondary" href="../index.html">Home</a>
+      <a class="btn" href="edaider-accommodations.html">Explore Accommodations Case</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="signature" href="../index.html">Madeleine Hedin</a>
+      <a class="footer-link" href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener"><img src="../assets/icon-linkedin-dark.svg" alt="" width="24" height="24">Linkedin</a>
+    </div>
+  </footer>
+</body>
+</html>
