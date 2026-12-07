@@ -17,6 +17,7 @@
   --blush-2: #f8cdeb;
   --turq-tint: #dcfaf7;
   --yellow-tint: #fef8cf;
+  --pink-deep: #c11a8d;     /* hover for dark text links: same pink, 4.6:1 on yellow, 5.4:1 on white */
   --text: #1c1b21;            /* neutral near-black */
   --muted: #5c5a63;           /* neutral grey */
   --ink-deep: #1c1b21;
@@ -97,7 +98,7 @@ strong { font-weight: 600; }
   text-decoration: none; font-size: 15px; font-weight: 600;
   transition: background .2s ease, color .2s ease;
 }
-.site-header nav a:not(:last-child):hover { color: var(--pink); }
+.site-header nav a:not(:last-child):hover { color: var(--pink-deep); }
 .site-header nav a:last-child { background: var(--pink); }
 .site-header nav a:last-child:hover { background: var(--turq); }
 /* narrower screens: the links scroll sideways inside the bar, LinkedIn included */
@@ -168,9 +169,6 @@ strong { font-weight: 600; }
   color: var(--muted);
   background: transparent;
 }
-.tags.tags-plain { gap: 0; }
-.tags.tags-plain li { border: 0; padding: 0; font-size: 14px; }
-.tags.tags-plain li:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--pink); }
 
 /* ---------- Home: hero ---------- */
 /* Same object as the contact block: a yellow sheet with pink and turquoise paper circles */
@@ -401,7 +399,7 @@ strong { font-weight: 600; }
 }
 .testimonial blockquote { margin: 0; position: relative; }
 .testimonial blockquote::before {
-  content: "“";
+  content: "“"; content: "“" / "";
   display: block;
   font-family: var(--font-display); font-size: 72px; line-height: .6; height: 34px;
   color: rgba(28, 27, 33, 0.35);
@@ -451,7 +449,7 @@ strong { font-weight: 600; }
 }
 /* the ribbon: two identical halves, moved by half its width for a seamless loop */
 .connect::before {
-  content: "Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          ";
+  content: "Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          "; content: "Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          Let’s connect          Say hi          " / "";
   position: absolute; top: clamp(36px, 4.5vw, 56px); left: 0;
   width: max-content;
   padding: 14px 0;
@@ -467,7 +465,7 @@ strong { font-weight: 600; }
 @keyframes ribbon { from { translate: 0 0; } to { translate: -50% 0; } }
 /* the sticker */
 .connect::after {
-  content: "Say hi!";
+  content: "Say hi!"; content: "Say hi!" / "";
   position: absolute;
   right: clamp(20px, 9vw, 160px); bottom: clamp(40px, 7vw, 110px);
   width: clamp(96px, 10vw, 136px); aspect-ratio: 1; border-radius: 50%;
@@ -485,7 +483,9 @@ strong { font-weight: 600; }
 }
 .connect .btn { min-height: 60px; padding: 16px 36px; font-size: 17px; box-shadow: 0 14px 28px -14px rgba(28, 27, 33, 0.5); }
 /* pause / play for the moving ribbon, in the top left corner */
-.connect.is-paused::before { animation-play-state: paused; }
+/* the ribbon stands still until the visitor presses play */
+.connect::before { animation-play-state: paused; }
+.connect.is-playing::before { animation-play-state: running; }
 .ribbon-toggle {
   position: absolute; z-index: 2;
   left: 16px; top: 16px;
@@ -497,13 +497,16 @@ strong { font-weight: 600; }
   transition: background .2s ease;
 }
 .ribbon-toggle:hover { background: var(--pink); }
-/* two bars = pause */
-.ribbon-toggle span { width: 14px; height: 16px; border-inline: 5px solid currentColor; }
-/* triangle = play */
-.ribbon-toggle[aria-pressed="true"] span {
-  width: 0; height: 0; border-inline: 0;
+/* triangle = play (default, ribbon still) */
+.ribbon-toggle span {
+  width: 0; height: 0;
   border-left: 14px solid currentColor; border-top: 9px solid transparent; border-bottom: 9px solid transparent;
   margin-left: 4px;
+}
+/* two bars = pause (while the ribbon moves) */
+.ribbon-toggle[aria-pressed="true"] span {
+  width: 14px; height: 16px; margin-left: 0;
+  border: 0; border-inline: 5px solid currentColor;
 }
 @media (prefers-reduced-motion: reduce) { .ribbon-toggle { display: none; } }
 /* on turquoise a turquoise hover would vanish, so this one button hovers to white */
@@ -530,7 +533,7 @@ strong { font-weight: 600; }
   font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: 1; letter-spacing: -0.03em; text-align: center;
   color: var(--text); transition: color .2s ease;
 }
-.site-footer .signature:hover { color: var(--pink); }
+.site-footer .signature:hover { color: var(--pink-deep); }
 .site-footer .footer-link {
   display: flex; gap: 10px; align-items: center;
   font-size: 15px; font-weight: 600;
@@ -547,9 +550,9 @@ body.case-page { background: var(--bg); }
 .case-main { padding: 32px 0 clamp(96px, 12vw, 140px); display: flex; flex-direction: column; gap: clamp(48px, 7vw, 88px); }
 .breadcrumbs { font-size: 14px; line-height: 1.4; color: var(--muted); display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 -24px; list-style: none; }
 .case-body .breadcrumbs li { padding: 0; margin: 0; }
-.breadcrumbs li + li::before { content: "/"; margin-right: 8px; opacity: .5; }
+.breadcrumbs li + li::before { content: "/"; content: "/" / ""; margin-right: 8px; opacity: .5; }
 .breadcrumbs a { text-decoration: none; }
-.breadcrumbs a:hover { color: var(--pink); }
+.breadcrumbs a:hover { color: var(--pink-deep); }
 .breadcrumbs [aria-current] { color: var(--text); font-weight: 500; }
 
 .case-body { font-family: var(--font-body); }
@@ -736,4 +739,17 @@ html.lightbox-open { overflow: hidden; }
 
 /* Clickable text outside buttons turns pink on hover */
 a:not(.btn):not(.logo):not(.footer-link) { transition: color .2s ease; }
-.case-body a:not(.btn):hover, .about-text a:hover, .testimonial a:hover { color: var(--pink); }
+.case-body a:not(.btn):hover, .about-text a:hover, .testimonial a:hover { color: var(--pink-deep); }
+
+/* ---------- Accessibility helpers ---------- */
+/* text only for screen readers */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* headings that moved up a level for a correct outline keep their old look */
+.case-body h2.h-sub {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px;
+}
+.hero { display: flex; }

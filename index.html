@@ -17,17 +17,17 @@
   <header class="site-header">
     <a class="logo" href="index.html" aria-label="Madeleine Hedin – home"><img src="assets/logo.svg" alt="" width="35" height="35"></a>
     <nav aria-label="Main">
-      <a href="index.html">Home</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="#work">Selected work</a>
       <a href="#snippets">Snippets</a>
       <a href="#about">About me</a>
       <a href="#testimonials">Testimonials</a>
       <a href="#contact">Contact</a>
-      <a href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
     </nav>
   </header>
 
-  <div class="hero">
+  <section class="hero" aria-label="Introduction">
     <div class="intro card">
       <div class="portrait"><img src="assets/portrait.png" alt="Portrait of Madeleine Hedin" width="306" height="300"></div>
       <div>
@@ -36,7 +36,7 @@
         <p class="lead">Designing usable and accessible digital products - anchored in 10 years of understanding how people think, learn and grow.</p>
       </div>
     </div>
-  </div>
+  </section>
 
   <main id="main" class="home-main container">
 
@@ -204,9 +204,9 @@
     <section id="contact" aria-labelledby="contact-title">
       <h2 class="section-title" id="contact-title">Let’s connect!</h2>
       <div class="connect">
-        <button class="ribbon-toggle" type="button" aria-pressed="false" aria-label="Pause the moving banner"><span aria-hidden="true"></span></button>
+        <button class="ribbon-toggle" type="button" aria-pressed="false" aria-label="Play the moving banner"><span aria-hidden="true"></span></button>
         <h3>Interested in working together?</h3>
-        <a class="btn" href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener">Linkedin <img class="icon" src="assets/icon-linkedin.svg" alt="" width="24" height="24"></a>
+        <a class="btn" href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener">Linkedin <img class="icon" src="assets/icon-linkedin.svg" alt="" width="24" height="24"><span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </section>
 
@@ -214,8 +214,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <a class="signature" href="index.html">Madeleine Hedin</a>
-      <a class="footer-link" href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener"><img src="assets/icon-linkedin-dark.svg" alt="" width="24" height="24">Linkedin</a>
+      <a class="signature" href="#top">Madeleine Hedin</a>
+      <a class="footer-link" href="https://www.linkedin.com/in/madeleinemhedin" target="_blank" rel="noopener"><img src="assets/icon-linkedin-dark.svg" alt="" width="24" height="24">Linkedin<span class="sr-only"> (opens in a new tab)</span></a>
       <p class="copyright">© 2026 Madeleine Hedin. All rights reserved.</p>
     </div>
   </footer>
@@ -225,9 +225,9 @@
       const box = document.querySelector('.connect');
       if (btn && box) {
         btn.addEventListener('click', () => {
-          const paused = box.classList.toggle('is-paused');
-          btn.setAttribute('aria-pressed', String(paused));
-          btn.setAttribute('aria-label', paused ? 'Play the moving banner' : 'Pause the moving banner');
+          const playing = box.classList.toggle('is-playing');
+          btn.setAttribute('aria-pressed', String(playing));
+          btn.setAttribute('aria-label', playing ? 'Pause the moving banner' : 'Play the moving banner');
         });
       }
     }
