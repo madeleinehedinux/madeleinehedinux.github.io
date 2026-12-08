@@ -806,3 +806,21 @@ a:not(.btn):not(.logo):not(.footer-link) { transition: color .2s ease; }
   width: auto; max-width: 100%; max-height: 80vh; margin-inline: auto; display: block;
 }
 .img-row img { max-height: 80vh; object-fit: contain; }
+
+/* About me: "How I work" */
+.about-text .how-i-work { list-style: none; margin: 0.6em 0 1.1em; padding: 0; }
+.about-text .how-i-work li { position: relative; padding-left: 26px; }
+.about-text .how-i-work li + li { margin-top: 0.6em; }
+.about-text .how-i-work li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); }
+.about-text .how-i-work strong, .about-text p strong { color: var(--text); }
+.about-text p + .how-i-work { margin-top: 0.4em; }
+/* Impact key figures */
+.impact-facts { margin-bottom: 1.2em !important; }
+
+/* Contact: email + LinkedIn side by side, address visible as text too */
+.connect-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.connect-email { margin: -12px 0 0; font-size: 15px; }
+.connect-email a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.connect-email a:hover { color: var(--pink-deep); }
+.site-footer .footer-email { font-size: 15px; font-weight: 500; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-email:hover { color: var(--pink-deep); }

@@ -14,5 +14,6 @@ Testimonial quotes and portraits belong to the people quoted.
 
 ## Contact
 
-For questions or permission requests, please contact me on LinkedIn:
+For questions or permission requests, please contact me by email or on LinkedIn:
+madeleinemhedin@gmail.com
 https://www.linkedin.com/in/madeleinemhedin
