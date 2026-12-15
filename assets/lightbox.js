@@ -16,6 +16,16 @@
     document.body.appendChild(dlg);
 
     const big = dlg.querySelector('img');
+
+    // Sharp, not just big: an image is shown at most at its pixel width divided by the screen's
+    // pixel density (max 2), so it is never stretched. Small images stay as large as on the page.
+    let shownOnPage = 0;
+    const fit = () => {
+      if (!big.naturalWidth) return;
+      const sharp = big.naturalWidth / Math.min(window.devicePixelRatio || 1, 2);
+      big.style.maxWidth = `min(100%, ${Math.round(Math.max(sharp, shownOnPage))}px)`;
+    };
+    big.addEventListener('load', fit);
     const count = dlg.querySelector('.lightbox-count');
     const prev = dlg.querySelector('.lightbox-prev');
     const next = dlg.querySelector('.lightbox-next');
@@ -25,7 +35,9 @@
     const show = (i) => {
       index = (i + imgs.length) % imgs.length;
       const src = imgs[index];
+      shownOnPage = src.getBoundingClientRect().width;
       big.src = src.currentSrc || src.src;
+      if (big.complete) fit(); // same picture again: no new load event
       big.alt = src.alt || '';
       count.textContent = imgs.length > 1 ? `${index + 1} / ${imgs.length}` : '';
     };

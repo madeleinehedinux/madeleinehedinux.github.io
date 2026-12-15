@@ -112,12 +112,19 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h2[tabindex="-1"]:focus:not(:focus-
 .site-header nav a {
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 0 16px; border-radius: var(--radius-btn); white-space: nowrap;
-  text-decoration: none; font-size: 16px; font-weight: 600;
+  text-decoration: none; font-size: 16px; font-weight: 500;
   transition: background .2s ease, color .2s ease;
 }
 .site-header nav a:not(:last-child):hover { color: var(--pink-deep); }
 /* the section you are in: deep pink and underlined (colour is not the only cue) */
-.site-header nav a[aria-current="true"] { color: var(--pink-deep); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.site-header nav a[aria-current="true"] { color: var(--pink-deep); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+/* section links (section-nav.js sets data-label): an invisible semibold copy of the text keeps
+   each link as wide as its active state, so the menu does not shift when the active link changes */
+.site-header nav a[data-label] { flex-direction: column; justify-content: center; align-items: flex-start; }
+.site-header nav a[data-label]::after {
+  content: attr(data-label); font-weight: 600;
+  height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none;
+}
 .site-header nav a:last-child { background: var(--pink); } /* no button shadow inside the header */
 .site-header nav a:last-child:hover { background: var(--turq); }
 /* narrower screens: the links scroll sideways inside the bar, LinkedIn included */
@@ -133,17 +140,18 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h2[tabindex="-1"]:focus:not(:focus-
   transition: background .2s ease;
 }
 .menu-toggle:hover { background: var(--turq); }
-.menu-bars { position: relative; display: block; width: 24px; height: 16px; }
+.menu-bars { position: relative; display: block; width: 20px; height: 14px; }
 .menu-bars span {
   position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
   transition: transform .25s ease, opacity .2s ease, top .25s ease;
 }
 .menu-bars span:nth-child(1) { top: 0; }
-.menu-bars span:nth-child(2) { top: 8px; }
+/* icon geometry, not layout (exempt from the 8px grid): three 2px bars, 6px apart */
+.menu-bars span:nth-child(2) { top: 6px; }
 .menu-bars span:nth-child(3) { top: 12px; }
-.site-header.is-open .menu-bars span:nth-child(1) { top: 8px; transform: rotate(45deg); }
+.site-header.is-open .menu-bars span:nth-child(1) { top: 6px; transform: rotate(45deg); }
 .site-header.is-open .menu-bars span:nth-child(2) { opacity: 0; }
-.site-header.is-open .menu-bars span:nth-child(3) { top: 8px; transform: rotate(-45deg); }
+.site-header.is-open .menu-bars span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
 /* Tablet and mobile: the links live in a panel under the bar */
 @media (max-width: 900px) {
@@ -345,6 +353,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h2[tabindex="-1"]:focus:not(:focus-
 .case-card.card, .snippet.card { position: relative; cursor: pointer; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease; }
 .case-card .btn::after, .snippet .btn::after { content: ""; position: absolute; inset: 0; border-radius: 0; z-index: 1; }
 .case-card .btn, .snippet .btn { position: static; }
+/* the button must not lift on its own here: a transform would make the button the frame for its
+   ::after, shrinking the hit area to the button the moment the pointer is over the card */
+.case-card .btn:hover, .snippet .btn:hover { transform: none; }
 .case-card.card:hover, .snippet.card:hover {
   transform: translateY(-4px);
   box-shadow: 0 1px 3px rgba(28, 27, 33, 0.06), 0 24px 48px -24px rgba(28, 27, 33, 0.32);
@@ -609,9 +620,8 @@ h1[tabindex="-1"]:focus:not(:focus-visible), h2[tabindex="-1"]:focus:not(:focus-
 .site-footer a { text-decoration: none; }
 .site-footer .signature {
   font-family: var(--font-display); font-weight: 400; font-size: 88px; line-height: 1; letter-spacing: -0.03em; text-align: center;
-  color: var(--text); transition: color .2s ease;
+  color: var(--text); margin: 0; /* plain text, not a link */
 }
-.site-footer .signature:hover { color: var(--pink-deep); }
 .site-footer .footer-link {
   display: flex; gap: 12px; align-items: center;
   font-size: 16px; font-weight: 600;
@@ -860,8 +870,17 @@ body.case-page { background: var(--bg); }
 }
 
 /* ---------- Lightbox for case images ---------- */
-.case-main img.zoomable { cursor: zoom-in; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-.case-main img.zoomable:hover { transform: scale(1.015); }
+.case-main img.zoomable { cursor: zoom-in; } /* no hover zoom: scaling a picture makes it soft */
+
+/* Sharp images: these have few pixels, so they are capped at half their pixel width.
+   Every image pixel then gets two screen pixels on retina screens and stays crisp. */
+main.case-main img[src$="case-wit.png"] { max-width: min(100%, 216px); }
+main.case-main img[src$="wit-landing-1.png"], main.case-main img[src$="wit-landing-2.png"] { max-width: min(100%, 288px); }
+main.case-main img[src$="wit-program-1.png"], main.case-main img[src$="wit-program-2.png"], main.case-main img[src$="wit-program-3.png"] { max-width: min(100%, 248px); }
+main.case-main img[src$="wit-program-4.png"] { max-width: min(100%, 224px); }
+main.case-main img[src$="flm-hero.png"] { max-width: min(100%, 472px); }
+main.case-main img[src$="witweb-hero.png"] { max-width: min(100%, 504px); }
+main.case-main img[src$="varmdo-card.png"] { max-width: min(100%, 400px); }
 .case-main img.zoomable:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 html.lightbox-open { overflow: hidden; }
 .lightbox {
