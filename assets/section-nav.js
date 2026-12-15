@@ -1,7 +1,6 @@
 /* Section navigation for the home page.
    The menu links are plain <a href="#work"> and work without JS; this module adds:
-   1. a short scroll animation (400 ms, easeOutCubic, same time for every distance)
-      that stops as soon as the visitor scrolls by themselves
+   1. the browser's own smooth scroll, which stops as soon as the visitor scrolls by themselves
    2. no animation at all when "reduce motion" is on (checked on every click)
    3. room for the sticky header: the heading lands just below it, 16 px gap
    4. #section in the URL with pushState, back/forward with popstate
@@ -12,13 +11,11 @@
   const nav = header && header.querySelector('nav');
   if (!nav) return;
 
-  const DURATION = 400;          // ms, the same for short and long jumps
   const GAP = 16;                // px between the header and the heading
   const root = document.documentElement;
-  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // JS takes over in-page scrolling, so the CSS smooth scroll (the no-JS fallback) is switched off
+  // JS decides when to glide and when to jump, so the CSS smooth scroll (the no-JS fallback) is switched off
   root.style.scrollBehavior = 'auto';
 
   /* ---------- the sections and their menu links ---------- */
@@ -30,7 +27,10 @@
     const url = new URL(link.href, location.href);
     if (!samePage(url)) return;
     const el = url.hash ? document.getElementById(url.hash.slice(1)) : document.querySelector('.hero');
-    if (el) sections.push({ link, el, hash: url.hash });
+    if (!el) return;
+    // the label is used by CSS to reserve room for the semibold active state
+    link.dataset.label = link.textContent.trim();
+    sections.push({ link, el, hash: url.hash });
   });
   if (!sections.length) return;
 
@@ -51,41 +51,50 @@
   };
 
   /* ---------- 1 + 2. scrolling ---------- */
-  let frame = 0;
-  const stop = () => { if (frame) { cancelAnimationFrame(frame); frame = 0; } };
+  // the browser's own smooth scroll (same speed as before); the visitor can always take over
+  let pending = null; // { section, done, corrected } while a menu jump is on its way
+  const stop = () => { pending = null; };
 
-  // any scrolling by the visitor stops the animation
+  // any scrolling by the visitor cancels the jump (the browser stops its own smooth scroll)
   const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
   window.addEventListener('wheel', stop, { passive: true });
   window.addEventListener('touchstart', stop, { passive: true });
   window.addEventListener('mousedown', stop, { passive: true }); // dragging the scrollbar
   window.addEventListener('keydown', (e) => { if (scrollKeys.has(e.key)) stop(); });
 
+  // the scroll has stopped: check the landing, then call done()
+  const finish = () => {
+    if (!pending) return;
+    const p = pending;
+    const to = targetY(p.section);
+    // lazy images that loaded on the way can push the section down: glide the rest once
+    if (Math.abs(window.scrollY - to) > 2 && !p.corrected) {
+      p.corrected = true;
+      window.scrollTo({ top: to, behavior: 'smooth' });
+      return;
+    }
+    pending = null;
+    p.done();
+  };
+  if ('onscrollend' in window) {
+    window.addEventListener('scrollend', finish);
+  } else {
+    // older Safari: no scrollend event, so wait until the scrolling has been quiet for a moment
+    let quiet;
+    window.addEventListener('scroll', () => { clearTimeout(quiet); quiet = setTimeout(finish, 120); }, { passive: true });
+  }
+
   // scroll to a section, then call done() – but only if nobody interrupted
   const scrollToSection = (section, done) => {
-    stop();
     const to = targetY(section);
-    const from = window.scrollY;
-    if (reduceMotion() || Math.abs(to - from) < 2) {
-      window.scrollTo(0, to);
+    if (reduceMotion() || Math.abs(to - window.scrollY) < 2) {
+      pending = null;
+      window.scrollTo(0, to); // instant
       done();
       return;
     }
-    const start = performance.now();
-    const step = (now) => {
-      const t = Math.min(1, (now - start) / DURATION);
-      // the target is measured again every frame: lazy images that load on the way
-      // push the section down, and the scroll should still land on it
-      window.scrollTo(0, from + (targetY(section) - from) * easeOutCubic(t));
-      if (t < 1) {
-        frame = requestAnimationFrame(step);
-      } else {
-        frame = 0;
-        window.scrollTo(0, targetY(section)); // last check after the final frame
-        done();
-      }
-    };
-    frame = requestAnimationFrame(step);
+    pending = { section, done, corrected: false };
+    window.scrollTo({ top: to, behavior: 'smooth' });
   };
 
   /* ---------- 6. focus on the heading ---------- */
