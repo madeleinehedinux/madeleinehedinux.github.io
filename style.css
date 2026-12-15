@@ -292,7 +292,7 @@ strong { font-weight: 600; }
 .intro h1 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(56px, 9.5vw, 148px);
+  font-size: clamp(56px, 9.5vw, 96px);
   line-height: 0.95;
   letter-spacing: -0.035em;
   margin: 0 0 28px;
@@ -571,8 +571,9 @@ strong { font-weight: 600; }
 /* on turquoise a turquoise hover would vanish, so this one button hovers to white */
 .connect .btn:hover { background: #fff; }
 @media (max-width: 700px) {
-  .connect { padding: 150px 20px 96px; }
-  .connect::after { width: 84px; font-size: 16px; right: 18px; top: 74px; bottom: auto; }
+  /* extra room at the bottom so the sticker sits below the buttons, never on top of them */
+  .connect { padding: 150px 20px 112px; }
+  .connect::after { width: 64px; font-size: 14px; right: 16px; bottom: 18px; top: auto; box-shadow: 0 0 0 4px #fff, 0 10px 20px -10px rgba(28, 27, 33, 0.45); }
 }
 
 /* ---------- Footer ---------- */
